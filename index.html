@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0px 0px 10px #ccc; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .borrow-btn { background: #28a745; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+        .borrowed { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Library System</h1>
+        
+        <h3>Add New Book</h3>
+        <input type="text" id="title" placeholder="Book Title">
+        <input type="text" id="author" placeholder="Author Name">
+        <button onclick="addBook()">Add to Library</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="bookTableBody"></tbody>
+        </table>
+    </div>
+
+    <script>
+        window.onload = loadBooks;
+
+        async function loadBooks() {
+            const response = await fetch('/books');
+            const books = await response.json();
+            const tableBody = document.getElementById('bookTableBody');
+            tableBody.innerHTML = '';
+
+            books.forEach(book => {
+                tableBody.innerHTML += `
+                    <tr>
+                        <td>${book.id}</td>
+                        <td>${book.title}</td>
+                        <td>${book.author}</td>
+                        <td class="${book.isBorrowed ? 'borrowed' : ''}">${book.isBorrowed ? 'Borrowed' : 'Available'}</td>
+                        <td>
+                            ${book.isBorrowed ? '' : `<button class="borrow-btn" onclick="borrowBook(${book.id})">Borrow</button>`}
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        async function addBook() {
+            const title = document.getElementById('title').value;
+            const author = document.getElementById('author').value;
+
+            await fetch('/books', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, author, isBorrowed: false })
+            });
+            loadBooks();
+        }
+
+        async function borrowBook(id) {
+            await fetch(`/borrow/${id}`, { method: 'PUT' });
+            loadBooks(); 
+        }
+    </script>
+</body>
+</html>

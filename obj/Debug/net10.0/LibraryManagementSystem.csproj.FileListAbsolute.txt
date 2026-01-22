@@ -1,0 +1,4 @@
+C:\Users\dell\LibraryManagementSystem\LibraryManagementSystem\obj\Debug\net10.0\LibraryManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dell\LibraryManagementSystem\LibraryManagementSystem\obj\Debug\net10.0\LibraryManagementSystem.AssemblyInfoInputs.cache
+C:\Users\dell\LibraryManagementSystem\LibraryManagementSystem\obj\Debug\net10.0\LibraryManagementSystem.AssemblyInfo.cs
+C:\Users\dell\LibraryManagementSystem\LibraryManagementSystem\obj\Debug\net10.0\LibraryManagementSystem.csproj.CoreCompileInputs.cache
